@@ -9,7 +9,7 @@ f64 = NewType("f64", int)
 
 
 def export(world: str = "default", name: Optional[str] = None) -> Callable:
-    """A decorator that marks a python function as wit function export"""
+    """A decorator that marks a Python function as a wit function export"""
 
     def decorator(func: Callable) -> Callable:
         meta = ExportMeta(
@@ -24,7 +24,7 @@ def export(world: str = "default", name: Optional[str] = None) -> Callable:
 def import_func(
     interface: str, world: str = "default", name: Optional[str] = None
 ) -> Callable:
-    """Decorator to mark a python function as a WASM import"""
+    """Decorator to mark a Python function as a WASM import"""
 
     def decorator(func: Callable) -> Callable:
         default_name = interface.split("/")[-1]
